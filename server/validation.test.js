@@ -1,0 +1,10 @@
+import test from 'node:test';import assert from 'node:assert/strict';import{assignmentInput,credentials}from './validation.js';
+const valid={title:' Essay ',subject:'English',deadline:'2026-12-10'};
+test('valid assignment and defaults',()=>assert.deepEqual(assignmentInput(valid),{title:'Essay',subject:'English',deadline:'2026-12-10',description:'',completed:false,priority:'Medium',tags:[],subtasks:[],reminderAt:''}));
+test('completion accepted',()=>assert.equal(assignmentInput({...valid,completed:true}).completed,true));
+test('invalid dates rejected',()=>{for(const deadline of ['2026-02-30','2026-13-01','tomorrow'])assert.throws(()=>assignmentInput({...valid,deadline}));});
+test('blank title rejected',()=>assert.throws(()=>assignmentInput({...valid,title:' '})));
+test('invalid completion rejected',()=>assert.throws(()=>assignmentInput({...valid,completed:'true'})));
+test('email normalized',()=>assert.equal(credentials({email:'TEST@example.com',password:'password1'}).email,'test@example.com'));
+test('short password rejected',()=>assert.throws(()=>credentials({email:'test@example.com',password:'x'})));
+test('registration name required',()=>assert.throws(()=>credentials({email:'test@example.com',password:'password1'},true)));

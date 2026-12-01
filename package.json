@@ -1,0 +1,1 @@
+{"name":"student-assignment-tracker","private":true,"scripts":{"setup":"npm install --prefix server && npm install --prefix client","dev":"node dev.mjs","test":"node --test server/validation.test.js"}}
